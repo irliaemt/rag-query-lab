@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>多集合查询实验室</title>
+<style>*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#14273c;font:17px/1.7 system-ui,sans-serif}main{max-width:860px;margin:auto;padding:6vh 5%}header{font:700 15px monospace;letter-spacing:2px;color:#04695d;border-bottom:1px solid #c0cdd7;padding-bottom:20px}h1{font-size:clamp(28px,5vw,46px);margin:28px 0 8px}h2{font-size:21px}p{color:#42576c;overflow-wrap:anywhere}section{background:white;border:1px solid #d6e0ea;border-radius:16px;padding:4%;margin:24px 0}label{display:block;margin:18px 0}b,strong{float:right}input{width:100%;accent-color:#007968}i{display:block;background:#849ab2;height:18px;border-radius:4px;margin:6px 0 16px}#newbar{background:#007968}button{border:1px solid #b8c6d2;background:white;color:#183551;font:inherit;padding:7px 14px;border-radius:8px;margin:4px;cursor:pointer}button[aria-pressed=true]{background:#00685b;color:white}pre{background:#13283c;color:#acf5df;white-space:pre-wrap;overflow-wrap:anywhere;padding:20px;font:15px/1.7 monospace;border-radius:8px}a{color:#00685b}</style><main><header>AI ENGINEERING / RETRIEVAL</header><h1>多集合查询实验室</h1><p>调整问题数量和每次搜索的集合数，观察同一问题的向量在多个集合间复用后，计算次数如何变化。</p>
+<label>问题数量 <b id="n"></b><input type="range" min="1" max="20" value="2" id="q"></label>
+<label>每题查询集合数 <b id="m"></b><input type="range" min="1" max="4" value="4" id="c"></label>
+<section aria-live="polite"><h2>向量计算次数</h2><div>原版 <strong id="old"></strong></div><i id="bar"></i><div>请求内复用 <strong id="now"></strong></div><i id="newbar"></i><p id="result"></p></section>
+<p>离线模型 · 原版每查一个集合计算一次，修改版每个问题只计算一次。默认场景由 Python 测试替身验证，其他参数按公式推算。没有测量线上耗时、费用或准确率。</p>
+<script>
+const el=id=>document.getElementById(id);
+function draw(){const q=+el('q').value,c=+el('c').value;
+el('n').textContent=q;el('m').textContent=c;el('old').textContent=q*c;el('now').textContent=q;
+el('newbar').style.width=100/c+'%';el('result').textContent='少计算 '+(q*c-q)+' 次，集合检索仍为 '+q*c+' 次。'}
+document.oninput=draw;draw()
+</script><a href="https://github.com/irliaemt/rag-query-lab#readme">项目说明与来源</a></main></html>
