@@ -1,0 +1,23 @@
+{
+  "llm_default": {
+    "api_key": "",
+    "api_base": "",
+    "model_name": ""
+  },
+  "llm_think": {
+    "api_key": "",
+    "api_base": "",
+    "model_name": ""
+  },
+  "embedding": {
+    "api_key": ""
+  },
+  "vector_db": {
+    "host": ""
+  },
+  "db": {
+    "connection_string": ""
+  },
+  "etl_base_url": "",
+  "log_path": ""
+}

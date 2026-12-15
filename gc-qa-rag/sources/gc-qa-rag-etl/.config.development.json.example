@@ -1,0 +1,21 @@
+{
+  "das": {
+    "base_url_page": "",
+    "base_url_thread": "",
+    "token": ""
+  },
+  "llm": {
+    "api_key": "",
+    "api_base": "",
+    "model_name": "",
+    "max_rpm": 100
+  },
+  "embedding": {
+    "api_key": ""
+  },
+  "vector_db": {
+    "host": ""
+  },
+  "root_path": "",
+  "log_path": ""
+}

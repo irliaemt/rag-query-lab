@@ -1,6 +1,17 @@
-[打开交互演示](https://irliaemt.github.io/rag-query-lab/)
+# 科研资料问答 · gc-qa-rag 源码与检索实验
 
-# RAG 多集合检索优化实验
+[打开工程](gc-qa-rag/) · [上游运行说明](gc-qa-rag/README.md) · [网页实验](https://irliaemt.github.io/rag-query-lab/)
+
+## 源码阅读顺序
+
+1. [资料处理](gc-qa-rag/sources/gc-qa-rag-etl/etlapp/etl/flow.py) 与 [文档生成 QA](gc-qa-rag/sources/gc-qa-rag-etl/etlapp/etl/etl_doc/generate.py)
+2. [向量入库](gc-qa-rag/sources/gc-qa-rag-etl/etlapp/ved/initialize_doc.py)
+3. [FastAPI 入口](gc-qa-rag/sources/gc-qa-rag-server/ragapp/server.py) 与 [四路检索](gc-qa-rag/sources/gc-qa-rag-server/ragapp/services/search.py)
+4. [前端](gc-qa-rag/sources/gc-qa-rag-frontend/) 与 [评测工具](gc-qa-rag/tools/)
+
+工程目录保留上游检索逻辑，根目录的 search.py 是单独的优化实验。运行服务前在 ETL 和 server 目录分别根据 env.example 创建 .env，将对应 .config.*.json.example 复制为去掉 .example 的配置文件并填写本地参数。原环境文件未上传，配置模板的字符串已清空。请勿提交实际配置。网页仅演示实验。
+
+## RAG 多集合检索优化实验
 
 一次提问要查产品文档、论坛问答、教程和通用资料。原实现每查一个集合都重新计算同一查询的向量。这里将向量计算移到集合循环外，仅在单次请求内复用，不跨用户缓存。
 
